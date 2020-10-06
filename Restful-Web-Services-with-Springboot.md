@@ -42,6 +42,11 @@ Validation:
 </dependency>
 
 ### HATEOAS:
+sending other related resources which might be useful along with requested resource is called is HATEOS(HypermediaAsTheEngineOfApplicationState)
+I18n:
+ContentNegotiation:
+Swagger:
+
 
 ### Annotations:
 
