@@ -75,6 +75,52 @@ for hal browser: http://localhost:8080/
 
 static filtering: we use @JsonIgnore at feild level.
 
+Dynamic Filtering:
+Using MappingJacksonValue we can perform dynamic filtering.
+
+
+SomeBean somebean=new SomeBean("value1","value2","value3");
+SimpleBeanPropertyFilter filter=SimpleBeanPropertyFilter.filterOutAllExcept("field1","field2");
+FilterProvider filters=new SimpleFilterProvider().addFilter("somebeanfilter",filter);
+MappingJacksonValue mapping=new MappingJacksonValue(someBean);
+mapping.setFilters(filters);
+return mapping;
+
+@JsonFilter("somebeanfilter")
+public class SomeBean{
+private String field1;
+private String field2;
+private String field3;
+//constructors
+//setters and getters
+}
+
+
+versioning:
+MediaType Versioning
+URI Versioning
+Parameter Versioning
+Cons of different versioning: URI Pollution, Misuse of HTTP Headers, Caching etc.
+Versioning by Headers and Content Negotiation Approach
+Mimetype Versioning
+
+No perfect solution for versioning.
+Before start building api..finalize on versioning.
+
+
+
+Basic Authentication in Spring Security:
+Different ways of authentication:
+basic authentication where we send userid and password as part of the request.
+other forms of authentication are Digest where password digest is created and sent across the apis. other options are OAuth/OAuth2 and JWT tokenization.
+
+
+
+
+
+
+
+
 ### Annotations:
 
 @PathVariable @RequestBody @ResponseBody @RestController @Controller @GetMapping @PutMapping @PostMapping @DeleteMapping @RequestMapping @Component @Service @Repository @ControllerAdvice @ExceptionHandler @ResponseStatus @Data @Getters @Setters @Builder @AllArgsContructor @NoArgsConstructor @ToString @HashCodeAndEquals @Id @NotNull @Unique @Past @Valid @Size 
