@@ -44,9 +44,36 @@ Validation:
 ### HATEOAS:
 sending other related resources which might be useful along with requested resource is called is HATEOS(HypermediaAsTheEngineOfApplicationState)
 I18n:
-ContentNegotiation:
-Swagger:
+LocaleResolver
+ - Default Locale - Locale.US
+ - ResourceBundleMessageSource: for handling properties
 
+Content Negotiation: json/xml requset/response formats. Explore other response formats available. Browsers give preference to XML over JSON (They send Accept header with application/xml). 
+Swagger: Swagger2 and Swagger3. /swagger-ui.html, /v2/api-docs, 
+Standard used for documentation in SOAP is WSDL. there is no standard for restfulservices. We use Swagger as popular documentataion format for restful services. @Configuration, @EnableSwagger. Docket is defined in Swagger which returns a Docket.
+
+We can modify the default data in swagger as below.
+@Bean
+public Docket api(){
+return new Docket(DocumentType.SWAGGER_2)
+	.apiInfo(DEFAULT_API_INFO_OBJECT)
+	.produces(DEFAULT_PRODUCES_AND_CONSUMES_SET)
+	.consumes(DEFAULT_PRODUCES_AND_CONSUMES_SET);
+}
+
+
+@ApiModel(description="All details of the ApiDocumentation")
+@ApiModelProperty(notes="Birth date should be in the past")
+All Swagger Annotations are defined in  swagger-annotations jar
+
+
+Monitoring Springboot APIs: actuator, hal-browser.
+HAL: HypertextApplication Language: Makes it easy to consume actuator urls.
+management.endpoints.web.exposure.include=*
+
+for hal browser: http://localhost:8080/
+
+static filtering: we use @JsonIgnore at feild level.
 
 ### Annotations:
 
